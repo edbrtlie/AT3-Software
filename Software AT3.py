@@ -141,24 +141,20 @@ def intro():
     time.sleep(1 if print_delay else 0)
     print("1. Go outside")
     print("2. Look around the building")
+    print("4. Inventory")
+    print("5. Stats")
     introchoice()
 
 def introchoice():
     choice = input("> ").lower().strip()
     if choice == "1":
         outside()
-    elif choice == "go outside":
-        outside()
     elif choice == "2":
         lab_room1()
-    elif choice == "look around":
-        lab_room1()
-    elif choice == "look around the building":
-        lab_room1()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         introchoice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         introchoice()
     else:
@@ -186,6 +182,8 @@ def outside():
     time.sleep(1 if print_delay else 0)
     print("2. Go back")
     time.sleep(1 if print_delay else 0)
+    print("4. Inventory")
+    print("5. Stats")
     outsidechoice()
 
 
@@ -199,10 +197,10 @@ def outsidechoice():
         search()
     elif choice == "2":
         lab_room1()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         outsidechoice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         outsidechoice()
     else:
@@ -278,22 +276,20 @@ def lab_room1():
     print("1. Go outside")
     time.sleep(1 if print_delay else 0)
     print("2. Explore more")
+    print("4. Inventory")
+    print("5. Stats")
     lab_room1choice()
 
 def lab_room1choice():
     choice = input("> ").lower().strip()
     if choice == "1":
         outside()
-    elif choice == "go outside":
-        outside()
     elif choice == "2":
         lab_room2()
-    elif choice == "explore more":
-        lab_room2()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         lab_room1choice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         lab_room1choice()
     else:
@@ -316,6 +312,8 @@ def lab_room2():
     print("1. Yes")
     time.sleep(1 if print_delay else 0)
     print("2. No")
+    print("4. Inventory")
+    print("5. Stats")
     lab_room2choice()
 
 def lab_room2choice():
@@ -338,10 +336,10 @@ def lab_room2choice():
         explore_choice()
     elif choice == "no":
         explore_choice()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         lab_room2choice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         lab_room2choice()
     else:
@@ -354,6 +352,8 @@ def explore_choice():
     print("1. Go outside")
     time.sleep(1 if print_delay else 0)
     print("2. Explore more")
+    print("4. Inventory")
+    print("5. Stats")
     choice_explore_choice()
 
 def choice_explore_choice():
@@ -362,10 +362,10 @@ def choice_explore_choice():
         outside()
     elif choice == "2":
         lab_room3()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         choice_explore_choice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         choice_explore_choice()
     else:
@@ -388,6 +388,8 @@ def lab_room3():
     print("2. Explore more")
     time.sleep(1 if print_delay else 0)
     print("3. Use key")
+    print("4. Inventory")
+    print("5. Stats")
     lab_room3choice()
 
 def lab_room3choice():
@@ -404,10 +406,10 @@ def lab_room3choice():
         use_key()
     elif choice == "use key":
         use_key()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         lab_room3choice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         lab_room3choice()
     else:
@@ -448,6 +450,8 @@ def lab_room4():
     print("1. Yes")
     time.sleep(1 if print_delay else 0)
     print("2. No")
+    print("4. Inventory")
+    print("5. Stats")
     lab_room4choice()
 
 
@@ -461,10 +465,10 @@ def lab_room4choice():
         explore_choice2()
     elif choice == "no":
         explore_choice2()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         lab_room4choice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         lab_room4choice()
     else:
@@ -479,6 +483,8 @@ def explore_choice2():
     print("1. Yes")
     time.sleep(1 if print_delay else 0)
     print("2. No")
+    print("4. Inventory")
+    print("5. Stats")
     choice2_explore_choice()
 
 def choice2_explore_choice():
@@ -491,10 +497,10 @@ def choice2_explore_choice():
         lab_room3()
     elif choice == "no":
         lab_room3()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         choice2_explore_choice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         choice2_explore_choice()
     else:
@@ -573,6 +579,8 @@ def zombie_defeat():
     print("1. Go outside")
     time.sleep(1 if print_delay else 0)
     print("2. Go back")
+    print("4. Inventory")
+    print("5. Stats")
     zombie_defeatchoice()
 
 def zombie_defeatchoice():
@@ -585,10 +593,10 @@ def zombie_defeatchoice():
         lab_room3()
     elif choice == "go back":
         lab_room3()
-    elif choice == "inv":
+    elif choice == "4":
         check_inventory()
         zombie_defeatchoice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         zombie_defeatchoice()
     else:
@@ -621,8 +629,8 @@ def play_again():
 
 
 def help():
-    print("type 'inv' to go to your inventory")
-    print("Type 'status' to check on your health, food, and water levels")
+    print("type '4' to go to your inventory")
+    print("Type '5' to check on your health, food, and water levels")
     print("You make your decisions through either numbers or by typing the choice out.")
     time.sleep(1.5)
     main()
@@ -686,26 +694,22 @@ def zombie_choice():
     print("1. Fight")
     time.sleep(1 if print_delay else 0)
     print("2. Use bandages")
+    print("4. Inventory")
+    print("5. Stats")
     zombiechoicesquared()
 
 def zombiechoicesquared():
     choice = input("> ").lower().strip()
     if choice == "1":
         fight_zombie()
-    elif choice == "fight":
-        fight_zombie()
     elif choice == "2":
         use_item("bandages")
         status_stats()
         zombie_choice()
-    elif choice == "use bandages":
-        use_item("bandages")
-        status_stats()
-        zombie_choice()
-    elif choice == "status":
+    elif choice == "5":
         status()
         zombie_choice()
-    elif choice == "inventory":
+    elif choice == "4":
         check_inventory()
         zombie_choice()
     else:
