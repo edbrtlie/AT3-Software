@@ -22,7 +22,7 @@ water = 100
 
 def retry():
     print("Would you like to restart the game? (yes/no)")
-    restart = input("> ").lower()
+    restart = input("> ").lower().strip()
     if restart == "yes":
         reset_stat()
     elif restart == "no":
@@ -79,9 +79,9 @@ def check_inventory():
         print("Your inventory:")
         for item, quantity in inventory.items(): #allows for the items to be stackable
             print(f"- {item} x{quantity}")
-        use_choice = input("Would you like to use an item? (yes/no) ").lower()
+        use_choice = input("Would you like to use an item? (yes/no) ").lower().strip()
         if use_choice == "yes":
-            item_to_use = input("Which item would you like to use? ").lower()
+            item_to_use = input("Which item would you like to use? ").lower().strip()
             use_item(item_to_use)
     else:
         print("Your inventory is empty.")
@@ -113,7 +113,7 @@ def main():
     maininput()
 
 def maininput():
-        choice = input("> ").lower()
+        choice = input("> ").lower().strip()
         if choice == "play":
             global start_time
             start_time = time.time() #starts the stopwatch 
@@ -144,7 +144,7 @@ def intro():
     introchoice()
 
 def introchoice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         outside()
     elif choice == "go outside":
@@ -190,7 +190,7 @@ def outside():
 
 
 def outsidechoice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "search":
         search()
     elif choice == "go back":
@@ -235,23 +235,28 @@ def search():
         inventory_add(item)
     else:
         print("You've searched and found nothing.")
+        outside()
 
     if random.random() < 0.5: #rolls a random integer up to 1
        #if its below 0.5, then your food depletes by 10
        if food > 10: #ensures that the food levels wont go into the negatives
           food -= 10
           print("Searching made you hungry.")
+          outside()
        else:
            food = 0
            status_stats()
+           outside()
     else:
         #if its above 0.5, then your water depletes by 10
         if water > 10: #ensures that the water levels wont go into the negatives
            water -= 10 
            print("Searching made you thirsty.")
+           outside()
         else:
             water = 0
             status_stats()
+            outside()
 
     outsidechoice() 
     status()
@@ -276,7 +281,7 @@ def lab_room1():
     lab_room1choice()
 
 def lab_room1choice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         outside()
     elif choice == "go outside":
@@ -314,7 +319,7 @@ def lab_room2():
     lab_room2choice()
 
 def lab_room2choice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         print("The button was a key to release all failed experiments.")
         time.sleep(1 if print_delay else 0)
@@ -352,14 +357,10 @@ def explore_choice():
     choice_explore_choice()
 
 def choice_explore_choice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         outside()
-    elif choice == "go outside":
-        outside()
     elif choice == "2":
-        lab_room3()
-    elif choice == "explore more":
         lab_room3()
     elif choice == "inv":
         check_inventory()
@@ -390,7 +391,7 @@ def lab_room3():
     lab_room3choice()
 
 def lab_room3choice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         outside()
     elif choice == "go outside":
@@ -451,7 +452,7 @@ def lab_room4():
 
 
 def lab_room4choice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         boss_fight()
     elif choice == "yes":
@@ -481,7 +482,7 @@ def explore_choice2():
     choice2_explore_choice()
 
 def choice2_explore_choice():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         outside()
     elif choice == "yes":
@@ -516,7 +517,7 @@ def boss_fight():
         for weapon in weapons_available:
             print(f"- {weapon}")
         print("Which weapon do you want to use?")
-        weapon_choice = input("> ").lower()
+        weapon_choice = input("> ").lower().strip()
         if weapon_choice == "gun":
             if "Gun ammo" in inventory and inventory["Gun ammo"] > 0:
                 print("You fire the gun at the mutant.")
@@ -575,7 +576,7 @@ def zombie_defeat():
     zombie_defeatchoice()
 
 def zombie_defeatchoice():
-    choice = input("> ")
+    choice = input("> ").strip()
     if choice == "1":
         outside()
     elif choice == "go outside":
@@ -608,7 +609,7 @@ def win():
 
 def play_again():
     print("Do you want to play again? (yes/no)")
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "yes":
         main()
     elif choice == "no":
@@ -643,7 +644,7 @@ def info():
 
 def options():
     global print_delay 
-    delay_choice = input("Would you like to enable print delays? (yes/no): ").lower()
+    delay_choice = input("Would you like to enable print delays? (yes/no): ").lower().strip()
     if delay_choice == "no":
         print_delay = False
         main()
@@ -688,7 +689,7 @@ def zombie_choice():
     zombiechoicesquared()
 
 def zombiechoicesquared():
-    choice = input("> ").lower()
+    choice = input("> ").lower().strip()
     if choice == "1":
         fight_zombie()
     elif choice == "fight":
